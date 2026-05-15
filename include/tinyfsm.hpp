@@ -126,6 +126,11 @@ namespace tinyfsm
       current_state_ptr->react(event);
     }
 
+    static void set_state(state_ptr_t new_state) {
+      current_state_ptr->exit();
+      current_state_ptr = new_state;
+      current_state_ptr->entry();
+    }
 
   /// state transition functions
   protected:
